@@ -1,0 +1,24 @@
+.btnNotActive:hover + div {
+  width: 100%;
+  transition: 0.2s;
+}
+
+.btnNotActive + div {
+  width: 0px;
+  height: 5px;
+  background: gray;
+  transition: 0.2s;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
+}
+
+.navBtn > a {
+  word-spacing: 0.5rem;
+}
+
+.btnActive + div {
+  background: red;
+  width: 100%;
+  height: 5px;
+  background: red;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
+}

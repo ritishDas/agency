@@ -1,0 +1,19 @@
+.btnDefaultClip {
+  clip-path: polygon(
+    0 0,
+    /* Top-left */ 100% 0,
+    /* Top-right */ 100% calc(100% - 14px),
+    /* Right edge before cut */ calc(100% - 14px) 100%,
+    /* Bottom edge after cut */ 0 100% /* Bottom-left */
+  );
+}
+
+.btnRightClip {
+  clip-path: polygon(
+    0 0,
+    /* Top-right */ 0 calc(100% - 14px),
+    /* Right edge before cut */ calc(0% + 14px) 100%,
+    /* Top-left */ 100% 100%,
+    /* Bottom edge after cut */ 100% 0 /* Bottom-left */
+  );
+}

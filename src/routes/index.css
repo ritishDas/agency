@@ -1,0 +1,42 @@
+@font-face {
+  font-family: "scifi";
+  src: url("#/assets/Scifi2-Regular.otf") format("opentype");
+}
+
+.head {
+  font-family: "scifi";
+}
+
+.navHead,
+.navHead > div {
+  clip-path: polygon(
+    calc(0% + 60px) 0,
+    100% 0,
+    calc(100% - 60px) 100%,
+    0 100%,
+    0 calc(100% - 30px),
+    calc(0% + 20px) calc(100% - 30px)
+  );
+}
+
+.navHead3 {
+  clip-path: polygon(
+    calc(0% + 60px) 0,
+    100% 0,
+    calc(100% - 65px) calc(100% - 5px),
+    0 calc(100% - 5px),
+    0 calc(100% - 30px),
+    calc(0% + 20px) calc(100% - 30px)
+  );
+}
+.navhead1 {
+  word-spacing: 0.4rem;
+}
+.navdesc {
+  word-spacing: 0.2rem;
+  letter-spacing: 0.1rem;
+}
+
+.links {
+  clip-path: polygon(0 0, 100% 0, calc(100% - 90px) 100%, 0 100%);
+}
