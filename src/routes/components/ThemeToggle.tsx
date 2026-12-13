@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import Button from "./Button/Button";
+import Button from "#/components/Button/Button";
 
 export type ThemeMode = "light" | "dark" | "auto";
 
@@ -37,13 +37,13 @@ export function ThemeToggle({
   setMode,
 }: {
   mode: ThemeMode;
-  setMode: Function;
+  setMode: (mode: ThemeMode) => void;
 }) {
   useEffect(() => {
     const initialMode = getInitialMode();
     setMode(initialMode);
     applyThemeMode(initialMode);
-  }, []);
+  }, [setMode]);
 
   useEffect(() => {
     if (mode !== "auto") {
@@ -73,14 +73,14 @@ export function ThemeToggle({
       : `Theme mode: ${mode}. Click to switch mode.`;
 
   return (
-    <div className=" relative p-3 flex justify-center items-center ">
-      <div className="z-4 w-4 h-4 absolute left-0 top-0 border-l-2 border-t-2 border-foreground "></div>
-      <div className="z-4 w-4 h-4 absolute left-0 bottom-0 border-l-2 border-b-2 border-foreground "></div>
-      <div className="z-4 w-4 h-4 absolute right-0 top-0 border-r-2 border-t-2 border-foreground "></div>
-      <div className="z-4 w-4 h-4 absolute right-0 bottom-0 border-r-2 border-b-2 border-foreground "></div>
+    <div className="relative p-2 flex justify-center items-center shrink-0">
+      <div className="z-10 w-3 h-3 absolute left-0 top-0 border-l-2 border-t-2 border-primary pointer-events-none"></div>
+      <div className="z-10 w-3 h-3 absolute left-0 bottom-0 border-l-2 border-b-2 border-primary pointer-events-none"></div>
+      <div className="z-10 w-3 h-3 absolute right-0 top-0 border-r-2 border-t-2 border-primary pointer-events-none"></div>
+      <div className="z-10 w-3 h-3 absolute right-0 bottom-0 border-r-2 border-b-2 border-primary pointer-events-none"></div>
       <Button
         type="button"
-        className="border-0 px-15 py-2 font-bold"
+        className="px-4 sm:px-6 py-1.5 text-xs sm:text-sm font-bold tracking-wider"
         onClick={toggleMode}
         aria-label={label}
         title={label}

@@ -4,16 +4,16 @@ import { cn } from "cn";
 import "./NavBtn.css";
 
 const aVariants = cva(
-  "py-1 text-black cursor-pointer inline-flex items-center justify-center bg-clip-padding text-sm font-medium whitespace-nowrap transition-all",
+  "py-1 text-foreground hover:text-primary cursor-pointer inline-flex items-center justify-center bg-clip-padding text-xs xl:text-sm font-medium tracking-wide whitespace-nowrap transition-colors",
   {
     variants: {
       active: {
-        active: "btnActive",
+        active: "btnActive text-primary font-semibold",
         notactive: "btnNotActive",
       },
     },
     defaultVariants: {
-      active: "active",
+      active: "notactive",
     },
   },
 );

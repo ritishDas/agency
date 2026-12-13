@@ -1,42 +1,95 @@
 @font-face {
   font-family: "scifi";
   src: url("#/assets/Scifi2-Regular.otf") format("opentype");
+  font-display: swap;
 }
 
 .head {
-  font-family: "scifi";
+  font-family: "scifi", var(--font-sans);
 }
 
-.navHead,
-.navHead > div {
-  clip-path: polygon(
-    calc(0% + 60px) 0,
-    100% 0,
-    calc(100% - 60px) 100%,
-    0 100%,
-    0 calc(100% - 30px),
-    calc(0% + 20px) calc(100% - 30px)
-  );
-}
-
-.navHead3 {
-  clip-path: polygon(
-    calc(0% + 60px) 0,
-    100% 0,
-    calc(100% - 65px) calc(100% - 5px),
-    0 calc(100% - 5px),
-    0 calc(100% - 30px),
-    calc(0% + 20px) calc(100% - 30px)
-  );
-}
 .navhead1 {
-  word-spacing: 0.4rem;
+  word-spacing: 0.3rem;
 }
+
 .navdesc {
-  word-spacing: 0.2rem;
-  letter-spacing: 0.1rem;
+  word-spacing: 0.05rem;
+  letter-spacing: 0.04rem;
+}
+
+@media (min-width: 640px) {
+  .navdesc {
+    word-spacing: 0.15rem;
+    letter-spacing: 0.08rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .navHead,
+  .navHead > div {
+    clip-path: polygon(
+      calc(0% + 52px) 0,
+      100% 0,
+      calc(100% - 52px) 100%,
+      0 100%,
+      0 calc(100% - 26px),
+      calc(0% + 18px) calc(100% - 26px)
+    );
+  }
+
+  .navHead3 {
+    clip-path: polygon(
+      calc(0% + 52px) 0,
+      100% 0,
+      calc(100% - 57px) calc(100% - 5px),
+      0 calc(100% - 5px),
+      0 calc(100% - 26px),
+      calc(0% + 18px) calc(100% - 26px)
+    );
+  }
 }
 
 .links {
-  clip-path: polygon(0 0, 100% 0, calc(100% - 90px) 100%, 0 100%);
+  clip-path: polygon(0 0, 100% 0, calc(100% - 64px) 100%, 0 100%);
+}
+
+.honeycomb {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.hex {
+  grid-column: span 2;
+  width: var(--hex-width);
+  height: var(--hex-height);
+  background: #2563eb;
+  color: white;
+  width: 50px;
+  display: grid;
+  place-items: center;
+  clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+}
+
+/* Shift the 2nd row (items 4 and 5 for a 3-2-3 pattern) over by 1 half-column */
+.hex:nth-child(4) {
+  grid-column: 2 / span 2;
+}
+
+.tech-drift-wall .drift-wall__inner {
+  background: var(--card);
+  border: 1px solid var(--border);
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tech-drift-wall .drift-wall__tile img {
+  object-fit: contain;
+}
+
+.tech-drift-wall .drift-wall__tile:focus-visible .drift-wall__inner {
+  box-shadow:
+    0 24px 60px -18px rgba(0, 0, 0, 0.35),
+    0 0 0 2px var(--lagoon);
 }
