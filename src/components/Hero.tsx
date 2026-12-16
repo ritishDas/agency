@@ -1,4 +1,5 @@
 import Button from "#/components/Button/Button";
+import { SITE_INFO } from "#/data/site";
 import { Cards } from "./Cards";
 
 export function Hero() {
@@ -9,12 +10,12 @@ export function Hero() {
           <span className="text-4xl sm:text-5xl font-bold text-accent block mb-2 leading-none">
             +
           </span>
-          <h2 className="text-5xl sm:text-6xl md:text-7xl xl:text-8xl leading-[0.95] tracking-tight text-foreground">
+          <h1 className="text-5xl sm:text-6xl md:text-7xl xl:text-8xl leading-[0.95] tracking-tight text-foreground">
             <span className="block">WE</span>
             <span className="block">DESIGN</span>
             <span className="block">DEVELOP</span>
             <span className="block text-primary">DEPLOY</span>
-          </h2>
+          </h1>
 
           <div className="bg-accent h-2 sm:h-3 w-16 sm:w-20 mt-5 ml-0.5 rounded-sm" />
 
@@ -24,10 +25,13 @@ export function Hero() {
           </p>
 
           <div className="flex flex-wrap gap-4 items-center font-sans">
-            <Button className="text-sm sm:text-base lg:text-lg">
+            <Button href="#contact" className="text-sm sm:text-base lg:text-lg">
               Start a Project
             </Button>
             <Button
+              href={SITE_INFO.portfolioUrl}
+              target="_blank"
+              rel="noopener noreferrer"
               className="text-sm sm:text-base lg:text-lg"
               variant="outline"
             >

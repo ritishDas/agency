@@ -47,7 +47,9 @@ export function FeatureCard({
         />
       </div>
 
-      {children && <div className="flex-1 flex flex-col justify-center">{children}</div>}
+      {children && (
+        <div className="flex-1 flex flex-col justify-center">{children}</div>
+      )}
 
       <div>
         <h3 className="text-2xl sm:text-3xl head tracking-tight text-foreground">

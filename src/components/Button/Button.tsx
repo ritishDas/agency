@@ -1,3 +1,4 @@
+import type * as React from "react";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "cn";
 import { Button as BaseUiButton } from "@base-ui/react/button";
@@ -25,25 +26,50 @@ const buttonVariants = cva(
   },
 );
 
+type ButtonProps = BaseUiButton.Props &
+  VariantProps<typeof buttonVariants> & {
+    href?: string;
+    target?: string;
+    rel?: string;
+    wrapperClassName?: string;
+  };
+
 export default function Button({
   className,
+  wrapperClassName,
   variant = "default",
   orient = "left",
+  href,
+  target,
+  rel,
   ...props
-}: BaseUiButton.Props & VariantProps<typeof buttonVariants>) {
+}: ButtonProps) {
   const clipName = orient === "left" ? "btnDefaultClip" : "btnRightClip";
+  const resolvedRel =
+    target === "_blank" ? (rel ?? "noopener noreferrer") : rel;
 
   return (
     <div
       className={cn(
         "bg-primary p-[2px] flex justify-center items-center w-fit transition-transform active:translate-y-px has-[:focus-visible]:ring-3 has-[:focus-visible]:ring-ring/50",
         clipName,
+        wrapperClassName,
       )}
     >
-      <BaseUiButton
-        className={cn(buttonVariants({ orient, variant, className }))}
-        {...props}
-      />
+      {href ? (
+        <a
+          href={href}
+          target={target}
+          rel={resolvedRel}
+          className={cn(buttonVariants({ orient, variant, className }))}
+          {...(props as React.ComponentProps<"a">)}
+        />
+      ) : (
+        <BaseUiButton
+          className={cn(buttonVariants({ orient, variant, className }))}
+          {...props}
+        />
+      )}
     </div>
   );
 }

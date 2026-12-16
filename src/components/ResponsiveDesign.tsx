@@ -143,9 +143,9 @@ export function ResponsiveDesign() {
   const containerRef = useRef<HTMLDivElement>(null);
 
   return (
-    <section ref={containerRef} className="h-[200vh] my-15 ">
-      <div className="sticky top-20 h-[90vh]  flex items-center">
-        <div className="w-full max-w-7xl mx-auto px-8 grid grid-cols-1 md:grid-cols-2 items-center gap-35">
+    <section ref={containerRef} className="h-[200vh] my-12 sm:my-16">
+      <div className="sticky top-20 h-[90vh] flex items-center">
+        <div className="w-full max-w-7xl mx-auto px-4 sm:px-8 grid grid-cols-1 md:grid-cols-2 items-center gap-8 md:gap-12 lg:gap-20">
           <div className="h-[300px] md:h-[450px] flex items-center justify-center">
             <div className="w-full max-w-3xl">
               <Device containerRef={containerRef} />

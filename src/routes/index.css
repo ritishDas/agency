@@ -6,6 +6,7 @@
 
 .head {
   font-family: "scifi", var(--font-sans);
+  letter-spacing: .25rem;
 }
 
 .navhead1 {

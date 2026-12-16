@@ -1,15 +1,12 @@
-import { defineMain } from '@storybook/tanstack-react/node';
+import { defineMain } from "@storybook/tanstack-react/node";
 
 export default defineMain({
-  "stories": [
-    "../src/**/*.mdx",
-    "../src/**/*.stories.@(js|jsx|mjs|ts|tsx)"
-  ],
-  "addons": [
+  stories: ["../src/**/*.mdx", "../src/**/*.stories.@(js|jsx|mjs|ts|tsx)"],
+  addons: [
     "@chromatic-com/storybook",
     "@storybook/addon-vitest",
     "@storybook/addon-a11y",
-    "@storybook/addon-docs"
+    "@storybook/addon-docs",
   ],
-  "framework": "@storybook/tanstack-react"
+  framework: "@storybook/tanstack-react",
 });

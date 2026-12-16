@@ -4,55 +4,78 @@
 @import "shadcn/tailwind.css";
 @import "@fontsource-variable/geist";
 
-@custom-variant dark (&:is(.dark *));
+@custom-variant dark (&:where(.dark, .dark *));
 @plugin "@tailwindcss/typography";
 
-:root {
-  /* Brand / surface palette (light) */
-  --sea-ink: #0f0f10;
-  --sea-ink-soft: #52525b;
-  --lagoon: #dc2626;
-  --lagoon-deep: #b91c1c;
-  --palm: #3f3f46;
-  --sand: #f4f4f5;
-  --foam: #ffffff;
-  --surface: rgba(255, 255, 255, 0.82);
-  --surface-strong: rgba(255, 255, 255, 0.96);
-  --line: rgba(15, 15, 16, 0.12);
-  --inset-glint: rgba(255, 255, 255, 0.9);
-  --bg-base: #fafafa;
-  --header-bg: rgba(250, 250, 250, 0.86);
-  --chip-bg: rgba(255, 255, 255, 0.9);
-  --chip-line: rgba(15, 15, 16, 0.14);
-  --link-bg-hover: rgba(244, 244, 245, 0.95);
-  --hero-a: rgba(220, 38, 38, 0.08);
-  --hero-b: rgba(15, 15, 16, 0.05);
+/* =========================================
+   LIGHT THEME
+========================================= */
 
-  /* Semantic tokens wired to the uniform palette */
+:root {
+  color-scheme: light;
+
+  /* PALETTE */
+  --hero-a: hsl(0 73% 51% / 8%);
+  --lagoon: hsl(0 73% 51%);
+  --lagoon-deep: hsl(0 74% 42%);
+  --red-destructive: hsl(0 70% 36%);
+
+  --hero-b: hsl(240 4% 6% / 5%);
+  --line: hsl(240 4% 6% / 12%);
+  --chip-line: hsl(240 4% 6% / 14%);
+  --sea-ink: hsl(240 4% 6%);
+  --sea-ink-soft: hsl(240 4% 34%);
+  --palm: hsl(240 5% 26%);
+  --chart-grey: hsl(240 5% 65%);
+  --sand: hsl(240 5% 96%);
+  --muted: hsl(240 5% 91%);
+
+  --foam: hsl(0 0% 100%);
+  --bg-base: hsl(0 0% 98%);
+
+  /* SURFACES & BORDERS */
+  --surface: hsl(0 0% 100% / 82%);
+  --surface-strong: hsl(0 0% 100% / 96%);
+  --header-bg: hsl(0 0% 98% / 86%);
+  --chip-bg: hsl(0 0% 100% / 90%);
+  --inset-glint: hsl(0 0% 100% / 90%);
+  --link-bg-hover: hsl(240 5% 96% / 95%);
+  --accent-foreground: hsl(0 0% 100%);
+
+  /* SEMANTIC TOKENS */
   --background: var(--bg-base);
   --foreground: var(--sea-ink);
+
   --card: var(--foam);
   --card-foreground: var(--sea-ink);
+
   --popover: var(--foam);
   --popover-foreground: var(--sea-ink);
+
   --primary: var(--sea-ink);
   --primary-foreground: var(--foam);
+
   --secondary: var(--sand);
   --secondary-foreground: var(--sea-ink);
-  --muted: #e4e4e7;
+
   --muted-foreground: var(--sea-ink-soft);
+
   --accent: var(--lagoon);
-  --accent-foreground: #ffffff;
-  --destructive: #991b1b;
+
+  --destructive: var(--red-destructive);
+
   --border: var(--line);
   --input: var(--line);
   --ring: var(--lagoon);
+
+  /* CHARTS */
   --chart-1: var(--lagoon);
   --chart-2: var(--sea-ink);
   --chart-3: var(--palm);
   --chart-4: var(--sea-ink-soft);
-  --chart-5: #a1a1aa;
-  --radius: 0.625rem;
+  --chart-5: var(--chart-grey);
+
+  /* SIDEBAR */
   --sidebar: var(--foam);
   --sidebar-foreground: var(--sea-ink);
   --sidebar-primary: var(--sea-ink);
@@ -61,104 +84,103 @@
   --sidebar-accent-foreground: var(--sea-ink);
   --sidebar-border: var(--line);
   --sidebar-ring: var(--lagoon);
+
+  /* MISC */
+  --radius: 0.625rem;
 }
+
+/* =========================================
+   DARK THEME
+========================================= */
 
 .dark,
 :root[data-theme="dark"] {
-  --sea-ink: #fafafa;
-  --sea-ink-soft: #a1a1aa;
-  --lagoon: #ef4444;
-  --lagoon-deep: #dc2626;
-  --palm: #d4d4d8;
-  --sand: #18181b;
-  --foam: #121214;
-  --surface: rgba(18, 18, 20, 0.84);
-  --surface-strong: rgba(18, 18, 20, 0.96);
-  --line: rgba(255, 255, 255, 0.12);
-  --inset-glint: rgba(255, 255, 255, 0.08);
-  --bg-base: #09090b;
-  --header-bg: rgba(9, 9, 11, 0.86);
-  --chip-bg: rgba(24, 24, 27, 0.9);
-  --chip-line: rgba(255, 255, 255, 0.14);
-  --link-bg-hover: rgba(39, 39, 42, 0.85);
-  --hero-a: rgba(239, 68, 68, 0.1);
-  --hero-b: rgba(255, 255, 255, 0.04);
+  color-scheme: dark;
 
-  --background: var(--bg-base);
-  --foreground: var(--sea-ink);
-  --card: var(--foam);
-  --card-foreground: var(--sea-ink);
-  --popover: var(--foam);
-  --popover-foreground: var(--sea-ink);
-  --primary: var(--sea-ink);
-  --primary-foreground: #09090b;
-  --secondary: var(--sand);
-  --secondary-foreground: var(--sea-ink);
-  --muted: #27272a;
-  --muted-foreground: var(--sea-ink-soft);
-  --accent: var(--lagoon);
-  --accent-foreground: #ffffff;
-  --destructive: #f87171;
-  --border: var(--line);
-  --input: var(--line);
-  --ring: var(--lagoon);
-  --chart-1: var(--lagoon);
-  --chart-2: var(--sea-ink);
-  --chart-3: var(--palm);
-  --chart-4: var(--sea-ink-soft);
-  --chart-5: #52525b;
-  --sidebar: var(--foam);
-  --sidebar-foreground: var(--sea-ink);
-  --sidebar-primary: var(--sea-ink);
-  --sidebar-primary-foreground: #09090b;
-  --sidebar-accent: var(--sand);
-  --sidebar-accent-foreground: var(--sea-ink);
-  --sidebar-border: var(--line);
-  --sidebar-ring: var(--lagoon);
+  /* PALETTE */
+  --hero-a: hsl(0 84% 60% / 10%);
+  --lagoon: hsl(0 84% 60%);
+  --lagoon-deep: hsl(0 72% 51%);
+  --red-destructive: hsl(0 91% 71%);
+
+  --sea-ink-soft: hsl(240 5% 65%);
+  --palm: hsl(240 5% 83%);
+  --sand: hsl(240 4% 10%);
+  --muted: hsl(240 4% 16%);
+  --chart-grey: hsl(240 4% 32%);
+
+  --foam: hsl(240 5% 7%);
+  --bg-base: hsl(240 6% 4%);
+
+  /* SURFACES & BORDERS */
+  --surface: hsl(240 5% 7% / 84%);
+  --surface-strong: hsl(240 5% 7% / 96%);
+  --header-bg: hsl(240 6% 4% / 86%);
+  --chip-bg: hsl(240 4% 10% / 90%);
+
+  --sea-ink: hsl(0 0% 98%);
+  --line: hsl(0 0% 100% / 12%);
+  --chip-line: hsl(0 0% 100% / 14%);
+  --inset-glint: hsl(0 0% 100% / 8%);
+
+  --link-bg-hover: hsl(240 4% 15% / 85%);
+  --hero-b: hsl(0 0% 100% / 4%);
+
+  /* SEMANTIC OVERRIDES (Only tokens that differ from light) */
+  --primary-foreground: var(--bg-base);
+  --sidebar-primary-foreground: var(--bg-base);
 }
+
+/* =========================================
+   SYSTEM COLOR PREFERENCE
+========================================= */
 
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --sea-ink: #fafafa;
-    --sea-ink-soft: #a1a1aa;
-    --lagoon: #ef4444;
-    --lagoon-deep: #dc2626;
-    --palm: #d4d4d8;
-    --sand: #18181b;
-    --foam: #121214;
-    --surface: rgba(18, 18, 20, 0.84);
-    --surface-strong: rgba(18, 18, 20, 0.96);
-    --line: rgba(255, 255, 255, 0.12);
-    --inset-glint: rgba(255, 255, 255, 0.08);
-    --bg-base: #09090b;
-    --header-bg: rgba(9, 9, 11, 0.86);
-    --chip-bg: rgba(24, 24, 27, 0.9);
-    --chip-line: rgba(255, 255, 255, 0.14);
-    --link-bg-hover: rgba(39, 39, 42, 0.85);
-    --hero-a: rgba(239, 68, 68, 0.1);
-    --hero-b: rgba(255, 255, 255, 0.04);
+  :root:not([data-theme="light"]):not([data-theme="dark"]) {
+    color-scheme: dark;
 
-    --background: var(--bg-base);
-    --foreground: var(--sea-ink);
-    --card: var(--foam);
-    --card-foreground: var(--sea-ink);
-    --popover: var(--foam);
-    --popover-foreground: var(--sea-ink);
-    --primary: var(--sea-ink);
-    --primary-foreground: #09090b;
-    --secondary: var(--sand);
-    --secondary-foreground: var(--sea-ink);
-    --muted: #27272a;
-    --muted-foreground: var(--sea-ink-soft);
-    --accent: var(--lagoon);
-    --accent-foreground: #ffffff;
-    --destructive: #f87171;
-    --border: var(--line);
-    --input: var(--line);
-    --ring: var(--lagoon);
+    --lagoon: hsl(0 84% 60%);
+    --lagoon-deep: hsl(0 72% 51%);
+    --red-destructive: hsl(0 91% 71%);
+
+    --sea-ink: hsl(0 0% 98%);
+    --sea-ink-soft: hsl(240 5% 65%);
+    --palm: hsl(240 5% 83%);
+    --sand: hsl(240 4% 10%);
+    --muted: hsl(240 4% 16%);
+    --chart-grey: hsl(240 4% 32%);
+
+    --foam: hsl(240 5% 7%);
+    --bg-base: hsl(240 6% 4%);
+
+    --surface: hsl(240 5% 7% / 84%);
+    --surface-strong: hsl(240 5% 7% / 96%);
+    --header-bg: hsl(240 6% 4% / 86%);
+    --chip-bg: hsl(240 4% 10% / 90%);
+
+    --line: hsl(0 0% 100% / 12%);
+    --chip-line: hsl(0 0% 100% / 14%);
+    --inset-glint: hsl(0 0% 100% / 8%);
+
+    --link-bg-hover: hsl(240 4% 15% / 85%);
+    --hero-a: hsl(0 84% 60% / 10%);
+    --hero-b: hsl(0 0% 100% / 4%);
+
+    --primary-foreground: var(--bg-base);
+    --sidebar-primary-foreground: var(--bg-base);
   }
 }
+
+/* =========================================
+   TAILWIND THEME
+========================================= */
+
 @theme inline {
+  /* FONTS */
+  --font-sans: "Geist Variable", "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-heading: "Geist Variable", "Manrope", ui-sans-serif, system-ui, sans-serif;
+
+  /* BRAND COLORS */
   --color-sea-ink: var(--sea-ink);
   --color-sea-ink-soft: var(--sea-ink-soft);
   --color-lagoon: var(--lagoon);
@@ -166,11 +188,12 @@
   --color-palm: var(--palm);
   --color-sand: var(--sand);
   --color-foam: var(--foam);
+
+  /* SURFACES */
   --color-surface: var(--surface);
   --color-surface-strong: var(--surface-strong);
   --color-line: var(--line);
   --color-inset-glint: var(--inset-glint);
-  --color-kicker: var(--lagoon);
   --color-bg-base: var(--bg-base);
   --color-header-bg: var(--header-bg);
   --color-chip-bg: var(--chip-bg);
@@ -178,41 +201,54 @@
   --color-link-bg-hover: var(--link-bg-hover);
   --color-hero-a: var(--hero-a);
   --color-hero-b: var(--hero-b);
-  --font-sans:
-    "Geist Variable", "Manrope", ui-sans-serif, system-ui, sans-serif;
-  --font-heading:
-    "Geist Variable", "Manrope", ui-sans-serif, system-ui, sans-serif;
-  --color-sidebar-ring: var(--sidebar-ring);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar: var(--sidebar);
-  --color-chart-5: var(--chart-5);
-  --color-chart-4: var(--chart-4);
-  --color-chart-3: var(--chart-3);
-  --color-chart-2: var(--chart-2);
-  --color-chart-1: var(--chart-1);
-  --color-ring: var(--ring);
-  --color-input: var(--input);
-  --color-border: var(--border);
-  --color-destructive: var(--destructive);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-accent: var(--accent);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-muted: var(--muted);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-secondary: var(--secondary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-primary: var(--primary);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-popover: var(--popover);
-  --color-card-foreground: var(--card-foreground);
-  --color-card: var(--card);
-  --color-foreground: var(--foreground);
+  --color-kicker: var(--lagoon);
+
+  /* SHADCN COLORS */
   --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+
+  --color-destructive: var(--destructive);
+
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* CHARTS */
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+
+  /* SIDEBAR */
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* RADIUS */
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);
@@ -222,6 +258,10 @@
   --radius-4xl: calc(var(--radius) * 2.6);
 }
 
+/* =========================================
+   BASE STYLES
+========================================= */
+
 html,
 body,
 #app {
@@ -230,11 +270,19 @@ body,
 
 @layer base {
   * {
-    @apply border-border outline-ring/50 box-border;
+    @apply box-border border-border outline-ring/50;
   }
+
   html {
     @apply font-sans;
   }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
   body {
     @apply m-0 bg-background text-foreground;
     background-image:

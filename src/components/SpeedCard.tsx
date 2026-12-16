@@ -1,12 +1,32 @@
 import { useEffect, useRef, useState } from "react";
 import { FeatureCard } from "./FeatureCard";
 
+function roundSvg(value: number) {
+  // Round to 3 decimals so SSR (Node) and browser JS engines produce identical SVG attributes
+  return Math.round(value * 1000) / 1000 || 0;
+}
+
 const RADIUS = 96;
 const CX = 130;
 const CY = 128;
-const ARC_LENGTH = Math.PI * RADIUS;
+const ARC_LENGTH = roundSvg(Math.PI * RADIUS);
 const TARGET_PROGRESS = 0.97;
-const TICKS = Array.from({ length: 13 }, (_, i) => i / 12);
+const TICKS = Array.from({ length: 13 }, (_, idx) => {
+  const t = idx / 12;
+  const rad = Math.PI * (1 - t);
+  const isMajor = idx % 3 === 0;
+  const innerR = RADIUS - (isMajor ? 20 : 14);
+  const outerR = RADIUS - 9;
+
+  return {
+    t,
+    isMajor,
+    x1: roundSvg(CX + Math.cos(rad) * innerR),
+    y1: roundSvg(CY - Math.sin(rad) * innerR),
+    x2: roundSvg(CX + Math.cos(rad) * outerR),
+    y2: roundSvg(CY - Math.sin(rad) * outerR),
+  };
+});
 
 function easeOutCubic(t: number) {
   return 1 - (1 - t) ** 3;
@@ -73,8 +93,8 @@ export function SpeedCard() {
     return () => cancelAnimationFrame(raf);
   }, [runId]);
 
-  const angleDeg = -90 + progress * 180;
-  const dashOffset = ARC_LENGTH * (1 - progress);
+  const angleDeg = roundSvg(-90 + progress * 180);
+  const dashOffset = roundSvg(ARC_LENGTH * (1 - progress));
   const score = Math.round(progress * 100);
 
   return (
@@ -97,15 +117,7 @@ export function SpeedCard() {
           aria-label={`Speedometer gauge at ${score} out of 100`}
         >
           {/* Tick marks */}
-          {TICKS.map((t, idx) => {
-            const rad = Math.PI * (1 - t);
-            const isMajor = idx % 3 === 0;
-            const innerR = RADIUS - (isMajor ? 20 : 14);
-            const outerR = RADIUS - 9;
-            const x1 = CX + Math.cos(rad) * innerR;
-            const y1 = CY - Math.sin(rad) * innerR;
-            const x2 = CX + Math.cos(rad) * outerR;
-            const y2 = CY - Math.sin(rad) * outerR;
+          {TICKS.map(({ t, isMajor, x1, y1, x2, y2 }, idx) => {
             const lit = t <= progress;
 
             return (

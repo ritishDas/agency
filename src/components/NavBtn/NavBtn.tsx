@@ -1,4 +1,5 @@
 import * as React from "react";
+import { Link } from "@tanstack/react-router";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "cn";
 import "./NavBtn.css";
@@ -18,19 +19,47 @@ const aVariants = cva(
   },
 );
 
+type NavBtnProps = React.ComponentProps<"a"> &
+  VariantProps<typeof aVariants> & {
+    to?: "/" | "/terms";
+    hash?: string;
+    external?: boolean;
+  };
+
 function NavBtn({
   className,
   active = "notactive",
+  to,
+  hash,
+  external,
+  href,
   ...props
-}: React.ComponentProps<"a"> & VariantProps<typeof aVariants>) {
+}: NavBtnProps) {
+  const classes = cn(aVariants({ className, active }));
+
   return (
     <div className="navBtn w-fit">
-      <a
-        data-slot="button"
-        className={cn(aVariants({ className, active }))}
-        {...props}
-      />
-      <div></div>
+      {to ? (
+        <Link
+          to={to}
+          hash={hash || undefined}
+          data-slot="button"
+          className={classes}
+          onClick={props.onClick as React.MouseEventHandler<HTMLAnchorElement>}
+        >
+          {props.children}
+        </Link>
+      ) : (
+        <a
+          data-slot="button"
+          href={href}
+          target={external ? "_blank" : props.target}
+          rel={external ? "noopener noreferrer" : props.rel}
+          className={classes}
+          {...props}
+        />
+      )}
+      <div />
     </div>
   );
 }
